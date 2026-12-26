@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>{{ page_title or 'The Daily Philosopher' }} · The Daily Philosopher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="The Daily Philosopher beranda">
+      <span class="brand-mark">T<span>·</span>P</span>
+      <span class="brand-name">THE DAILY<br>PHILOSOPHER</span>
+    </a>
+    {% if current_user.is_authenticated %}
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Hari ini</a>
+      <a href="{{ url_for('archive_page') }}" class="{% if request.endpoint == 'archive_page' %}active{% endif %}">Arsip</a>
+      <a href="{{ url_for('philosophers_page') }}" class="{% if request.endpoint == 'philosophers_page' %}active{% endif %}">Filsuf</a>
+      <a href="{{ url_for('bookmarks_page') }}" class="{% if request.endpoint == 'bookmarks_page' %}active{% endif %}">Tersimpan</a>
+      <a href="{{ url_for('explore_page') }}" class="{% if request.endpoint == 'explore_page' %}active{% endif %}">Explore</a>
+      <a href="{{ url_for('knowledge_library_page') }}" class="{% if request.endpoint == 'knowledge_library_page' %}active{% endif %}">Perpustakaan</a>
+      <a href="{{ url_for('global_search_page') }}" class="{% if request.endpoint == 'global_search_page' %}active{% endif %}" aria-label="Pencarian global">⌕ Cari</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link" href="{{ url_for('settings_page') }}" title="Pengaturan" aria-label="Pengaturan">⚙</a>
+      <span class="user-chip">{{ current_user.email }}</span>
+      <form action="{{ url_for('auth.logout') }}" method="post" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="quiet-button" type="submit">Keluar</button>
+      </form>
+    </div>
+    {% else %}
+    <div class="header-actions"><a class="text-link" href="{{ url_for('auth.login') }}">Masuk</a><a class="button button-small" href="{{ url_for('auth.register') }}">Buat akun</a></div>
+    {% endif %}
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <main class="page-shell" id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <span>THE DAILY PHILOSOPHER</span>
+    <span>Satu hari. Satu filsuf. Satu pemikiran.</span>
+    <span class="footer-timezone">Zona waktu: {{ current_timezone }}</span>
+  </footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

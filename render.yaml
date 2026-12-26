@@ -1,0 +1,29 @@
+# Blueprint opsional untuk Render.
+# Cara pakai: Dashboard Render → New → Blueprint → pilih repo ini.
+# Secret (API key) JANGAN dimasukkan di file ini. Isi lewat Environment Variables di dashboard.
+
+services:
+  - type: web
+    name: the-daily-philosopher
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn "run:app" --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: ALLOW_REGISTRATION
+        value: "true"
+      - key: APP_TIMEZONE
+        value: Asia/Jakarta
+      - key: DATABASE_URL
+        value: sqlite:////tmp/daily_philosopher.db
+      # Isi manual di dashboard (JANGAN commit nilai aslinya):
+      # ADMIN_EMAIL, ADMIN_PASSWORD
+      # TAVILY_API_KEY
+      # AI_PROVIDER, GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY
+      # dan model yang sesuai

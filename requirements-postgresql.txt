@@ -1,0 +1,2 @@
+# Install this optional driver only when DATABASE_URL uses PostgreSQL.
+psycopg[binary]>=3.1,<4

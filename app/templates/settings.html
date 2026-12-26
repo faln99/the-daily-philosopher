@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-intro compact-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PREFERENSI DAN SISTEM</div><h1>Pengaturan.</h1><p class="intro-copy">Atur pengalaman membaca. Administrator juga dapat mengelola cakupan tradisi dan jadwal publikasi.</p></section>
+<div class="settings-layout">
+  <section class="settings-section"><div class="section-heading"><div><div class="section-kicker">PREFERENSI PEMBACA</div><h2>Ruang baca</h2></div></div>
+    <div class="setting-row"><div><strong>Bahasa antarmuka</strong><p>Bahasa yang digunakan pada pengalaman membaca.</p></div><select id="pref-language"><option value="id">Bahasa Indonesia</option><option value="en">English (belum diterapkan penuh)</option></select></div>
+    <div class="setting-row"><div><strong>Kepadatan teks</strong><p>Atur jarak dan kenyamanan membaca.</p></div><select id="pref-density"><option value="comfortable">Nyaman</option><option value="compact">Ringkas</option></select></div>
+    <div class="setting-row"><div><strong>Ukuran teks bacaan</strong><p>Atur ukuran teks utama untuk membaca lebih nyaman.</p></div><select id="pref-text-size"><option value="small">Kecil</option><option value="normal">Sedang</option><option value="large">Besar</option></select></div>
+    <div class="setting-row"><div><strong>Pengingat harian</strong><p>Notifikasi browser hanya dapat muncul saat aplikasi terbuka pada perangkat ini.</p></div><label class="switch"><input id="pref-notifications" type="checkbox"><span></span></label></div>
+    <div class="setting-row"><div><strong>Waktu pengingat</strong><p>Mengikuti zona waktu perangkat/aplikasi.</p></div><input id="pref-notification-time" type="time" value="08:00"></div>
+    <p class="settings-note">Catatan: saat ini konten dan sebagian besar label antarmuka tersedia dalam Bahasa Indonesia. Pilihan English disimpan sebagai preferensi, tetapi terjemahan antarmuka lengkap belum diimplementasikan.</p><div class="settings-actions"><button id="save-user-settings" class="button" type="button">Simpan preferensi</button><span id="user-settings-message" class="form-message"></span></div>
+  </section>
+  <section id="admin-settings" class="settings-section hidden"><div class="section-heading"><div><div class="section-kicker">KONTROL ADMINISTRATOR</div><h2>Cakupan dan publikasi</h2></div><span class="admin-tag">ADMIN</span></div>
+    <div class="setting-row"><div><strong>Zona waktu aplikasi</strong><p>Menentukan tanggal kalender dan target publikasi harian.</p></div><input id="global-timezone" type="text" value="Asia/Jakarta" placeholder="Asia/Jakarta"></div>
+    <div class="setting-row"><div><strong>Waktu riset harian</strong><p>Worker scheduler menjalankan riset setelah waktu ini.</p></div><input id="global-generation-time" type="time" value="05:30"></div>
+    <div class="category-admin"><div class="section-kicker">KATEGORI AKTIF</div><div id="category-toggles" class="category-toggles"></div></div>
+    <div class="settings-actions"><button id="save-global-settings" class="button" type="button">Simpan pengaturan sistem</button><span id="global-settings-message" class="form-message"></span></div>
+    <div class="api-status-panel"><div class="section-kicker">KONEKSI LAYANAN</div><div id="api-status" class="api-status">Memeriksa konfigurasi…</div><p>Mesin riset mendukung Google Gemini, Groq, dan OpenRouter. Pilih melalui <code>AI_PROVIDER</code> di file <code>.env</code>, isi API key serta ID model provider tersebut, dan isi <code>TAVILY_API_KEY</code> untuk pencarian sumber. API key hanya disimpan di server dan tidak dikirim ke browser. Mulai ulang aplikasi setelah mengubah konfigurasi. Embedding bersifat opsional; deduplikasi teks tetap berjalan tanpa embedding.</p></div>
+    <div class="settings-actions generation-actions"><button id="generate-now" class="button button-dark" type="button">Riset & terbitkan hari ini</button><span id="generation-message" class="form-message"></span></div>
+    <div class="generation-log"><div class="section-kicker">LOG GENERASI TERAKHIR</div><div id="generation-log-list">Belum ada log.</div></div>
+    <div class="archive-audit-panel research-diversity-panel">
+      <div class="section-heading"><div><div class="section-kicker">RESEARCH QUALITY & DIVERSITY ENGINE</div><h3>Keberagaman dan memori riset</h3></div><button id="refresh-research-insights" class="button button-small" type="button">Perbarui analisis</button></div>
+      <p>Panel ini merangkum keragaman publikasi, keluarga tradisi, kualitas sumber yang tercatat, serta kandidat yang pernah dipertimbangkan. Data ini hanya membantu pengawasan riset; tidak menggantikan verifikasi bukti atau keputusan editorial.</p>
+      <div class="research-insights-controls"><label for="research-insights-window">Rentang analisis</label><select id="research-insights-window"><option value="30">30 hari</option><option value="90" selected>90 hari</option><option value="180">180 hari</option><option value="365">365 hari</option></select></div>
+      <div id="research-insights-overview" class="research-insights-overview">Analisis belum dimuat.</div>
+      <div class="research-insights-columns">
+        <div><h4>Distribusi kategori</h4><div id="research-insights-categories"></div></div>
+        <div><h4>Keluarga tradisi</h4><div id="research-insights-traditions"></div></div>
+        <div><h4>Kualitas sumber terbitan</h4><div id="research-insights-sources"></div></div>
+        <div><h4>Kualitas sumber kandidat</h4><div id="research-insights-candidate-sources"></div></div>
+        <div><h4>Hasil memori riset</h4><div id="research-insights-outcomes"></div></div>
+      </div>
+      <div class="research-memory-history"><h4>Kandidat riset terbaru (khusus administrator)</h4><div id="research-memory-list">Belum ada catatan kandidat.</div></div>
+      <p class="settings-note">Keluarga tradisi adalah pengelompokan untuk pemerataan jadwal, bukan pernyataan bahwa tradisi yang dikelompokkan identik. Penilaian Source Intelligence adalah tingkat kualitas heuristik, bukan status Verified.</p>
+    </div>
+    <div class="archive-audit-panel research-intelligence-panel">
+      <div class="section-heading"><div><div class="section-kicker">RESEARCH INTELLIGENCE & AUTONOMOUS CURATION</div><h3>Peta gagasan, kekosongan cakupan, dan rencana riset</h3></div><button id="refresh-research-intelligence" class="button button-small" type="button">Perbarui intelijen</button></div>
+      <p>Bagian ini memetakan konsep yang telah disetujui, menunjukkan area katalog yang belum terwakili, menyusun draft rencana riset, dan menemukan calon sumber. Semua usulan AI dan hasil pencarian tetap menunggu pemeriksaan administrator. Tidak ada publikasi atau status Verified yang dibuat otomatis dari panel ini.</p>
+      <div class="research-intelligence-actions">
+        <div><label for="research-plan-date">Tanggal target rencana</label><input id="research-plan-date" type="date"></div>
+        <button id="generate-research-plan" class="button button-dark" type="button">Susun rencana riset dengan AI</button>
+        <button id="extract-entry-concepts" class="button" type="button">Buat usulan peta konsep</button>
+      </div>
+      <p id="research-intelligence-message" class="form-message" aria-live="polite">Intelijen riset belum dimuat.</p>
+      <div class="research-intelligence-overview" id="research-intelligence-overview">Belum ada analisis cakupan.</div>
+      <div class="research-intelligence-columns">
+        <div><h4>Kategori belum terwakili</h4><div id="research-gap-categories"></div></div>
+        <div><h4>Filsuf aktif belum terwakili</h4><div id="research-gap-philosophers"></div></div>
+        <div><h4>Konsep disetujui yang belum dipetakan</h4><div id="research-gap-concepts"></div></div>
+        <div><h4>Peta pengetahuan yang disetujui</h4><div id="research-knowledge-graph"></div></div>
+      </div>
+      <div class="research-intelligence-subpanel"><h4>Usulan pemetaan konsep · tinjauan administrator</h4><div id="research-concept-suggestions">Belum ada usulan konsep.</div></div>
+      <div class="research-intelligence-subpanel"><h4>Rencana riset</h4><div id="research-plans-list">Belum ada rencana riset.</div></div>
+      <div class="research-intelligence-subpanel"><h4>Penemuan sumber · lead riset, bukan bukti publikasi</h4><div id="research-source-discoveries">Belum ada sumber yang ditemukan melalui rencana.</div></div>
+      <p class="settings-note">Knowledge Map menghubungkan konsep dengan entri dan filsuf yang terdokumentasi; hubungan ini tidak menyatakan kesepakatan, pengaruh, atau kesetaraan doktrin. Source Discovery hanya menghasilkan lead. Setiap sumber harus dibuka, diklasifikasikan, dan diuji terhadap excerpt spesifik sebelum dapat menjadi bukti.</p>
+    </div>
+    <div class="archive-audit-panel reliability-panel">
+      <div class="section-heading"><div><div class="section-kicker">RELIABILITY, SECURITY & DATA PROTECTION</div><h3>Kesehatan sistem dan pencadangan database</h3></div><button id="refresh-maintenance" class="button button-small" type="button">Periksa ulang</button></div>
+      <p>Database diperiksa menggunakan mekanisme yang sesuai dengan engine. Backup SQLite memakai online backup API agar konsisten ketika aplikasi aktif. PostgreSQL memerlukan <code>pg_dump</code> dan <code>pg_restore</code> pada komputer server. File backup disimpan di folder privat instance dan hanya dapat diunduh administrator. File backup tidak dienkripsi oleh aplikasi; lindungi folder dengan ACL akun/BitLocker atau penyimpanan terenkripsi.</p>
+      <div id="maintenance-health" class="maintenance-health" aria-live="polite">Memeriksa koneksi database…</div>
+      <div class="settings-actions"><button id="create-database-backup" class="button button-dark" type="button">Buat backup sekarang</button><span id="maintenance-message" class="form-message" aria-live="polite"></span></div>
+      <div class="maintenance-backups"><div class="section-kicker">BACKUP TERSEDIA</div><div id="maintenance-backup-list">Memuat daftar backup…</div></div>
+      <p class="settings-note">Backup otomatis dijalankan scheduler setiap hari pada waktu yang dikonfigurasi di <code>.env</code>. Retensi bawaan 14 file. Pemulihan SQLite dilakukan saat aplikasi berhenti menggunakan skrip pemulihan yang disertakan; PostgreSQL dipulihkan menggunakan <code>pg_restore</code>. Simpan salinan backup di media atau perangkat lain untuk perlindungan terhadap kerusakan komputer.</p>
+    </div>
+    <div class="archive-audit-panel machiavelli-verification-panel">
+      <div class="section-kicker">VERIFIKASI SUMBER PRIMER KHUSUS</div>
+      <h3>Niccolò Machiavelli · The Prince, Chapter XVIII</h3>
+      <p>Periksa ulang entri parafrasa Machiavelli dengan mengambil teks tetap dari Project Gutenberg eBook #1232. Tindakan ini hanya memperbarui jejak bukti jika judul, bab, dan rentang teks cocok langsung. Teks parafrasa tidak ditulis ulang dan tinjauan editorial tidak disetujui otomatis.</p>
+      <div class="machiavelli-verify-controls">
+        <label for="machiavelli-source-date">Tanggal entri</label>
+        <input id="machiavelli-source-date" type="date" value="2026-12-24">
+        <button id="verify-machiavelli-source" class="button button-dark" type="button">Verifikasi sumber primer Machiavelli</button>
+      </div>
+      <p id="machiavelli-source-message" class="form-message" aria-live="polite">Belum ada pemeriksaan khusus yang dijalankan.</p>
+      <div id="machiavelli-source-result" class="machiavelli-source-result" aria-live="polite"></div>
+    </div>
+    <div class="archive-audit-panel editorial-revision-workspace">
+      <div class="section-kicker">REVISI DAN PERSETUJUAN EDITORIAL</div>
+      <h3>Catat parafrasa final yang telah ditinjau manusia</h3>
+      <p>Memperbarui teks yang tampil kepada pembaca hanya setelah administrator menyimpan keputusan. Versi sebelumnya, teks baru, bukti sumber yang digunakan, catatan, identitas administrator, dan waktu persetujuan disimpan dalam riwayat yang tidak ditimpa.</p>
+      <div class="machiavelli-verify-controls">
+        <label for="editorial-entry-date">Tanggal entri</label>
+        <input id="editorial-entry-date" type="date" value="2026-12-24">
+        <button id="load-editorial-entry" class="button button-dark" type="button">Muat entri untuk revisi</button>
+      </div>
+      <p id="editorial-entry-message" class="form-message" aria-live="polite">Belum ada entri yang dimuat.</p>
+      <div id="editorial-entry-workspace" class="hidden">
+        <div id="editorial-entry-meta" class="editorial-entry-meta"></div>
+        <div class="editorial-text-comparison">
+          <div><strong>Teks yang saat ini tersimpan</strong><blockquote id="editorial-current-text"></blockquote></div>
+          <div><strong>Sumber bukti primer yang ditautkan</strong><p id="editorial-source-meta"></p><blockquote id="editorial-source-excerpt"></blockquote><a id="editorial-source-link" target="_blank" rel="noopener noreferrer">Buka sumber primer</a></div>
+        </div>
+        <label class="editorial-revision-label" for="editorial-revised-text">Parafrasa revisi yang akan disimpan</label>
+        <textarea id="editorial-revised-text" class="editorial-revised-text" rows="7"></textarea>
+        <label class="editorial-revision-label" for="editorial-revision-notes">Catatan keputusan manusia</label>
+        <textarea id="editorial-revision-notes" rows="3">Parafrasa diperiksa kembali terhadap keseluruhan bukti verbatim The Prince, Chapter XVIII. Revisi ini mempertahankan gagasan tentang kesetiaan pada janji, integritas, kelicikan, dan pihak-pihak yang mengandalkan perkataan penguasa. Saya menyetujui versi ini sebagai parafrasa final.</textarea>
+        <p class="settings-note">Penyimpanan akan memperbarui teks yang tampil kepada pembaca dan menetapkan status editorial Approved. Status verifikasi sumber dan penilaian AI tidak dinaikkan atau ditimpa. Versi lama akan tetap tersedia dalam riwayat.</p>
+        <div class="settings-actions"><button id="save-editorial-revision" class="button button-dark" type="button">Simpan revisi dan catat persetujuan saya</button><span id="editorial-revision-save-message" class="form-message"></span></div>
+        <div class="editorial-history-panel"><div class="section-kicker">RIWAYAT REVISI TERSIMPAN</div><div id="editorial-revision-history">Belum ada riwayat revisi.</div></div>
+      </div>
+    </div>
+    <div class="archive-audit-panel">
+      <div class="section-kicker">INTEGRITAS KONTEN DAN ARSIP</div>
+      <h3>Audit sumber entri terbaru</h3>
+      <p>Memeriksa struktur seluruh arsip, lalu membuka kembali URL sumber entri terbaru untuk mencocokkan bukti teks. Audit ini bersifat baca-saja dan tidak mengubah publikasi lama.</p>
+      <div class="settings-actions"><button id="audit-latest-entry" class="button button-dark" type="button">Audit integritas arsip</button><span id="audit-message" class="form-message"></span></div>
+      <div id="archive-audit-result" class="archive-audit-result" aria-live="polite">Audit belum dijalankan.</div>
+      <div id="editorial-review-form" class="editorial-review-form hidden">
+        <div class="section-kicker">CATAT TINJAUAN MANUSIA</div>
+        <p id="editorial-review-entry-label" class="settings-note">Pilih hasil setelah benar-benar membuka sumber primer dan memeriksa konteks, edisi, serta terjemahan/parafrasa.</p>
+        <input id="editorial-review-entry-id" type="hidden">
+        <label>Keputusan editorial
+          <select id="editorial-review-decision">
+            <option value="approved">Disetujui setelah ditinjau manusia</option>
+            <option value="needs_revision">Perlu revisi sebelum disetujui</option>
+            <option value="rejected">Ditolak dan disembunyikan dari pembaca</option>
+          </select>
+        </label>
+        <label>Catatan pemeriksaan
+          <textarea id="editorial-review-notes" placeholder="Catat bagian sumber yang diperiksa, kesesuaian makna, edisi/terjemahan, dan alasan keputusan…"></textarea>
+        </label>
+        <small>Keputusan ini tidak mengubah status verifikasi sumber. Catatan disimpan bersama identitas administrator dan waktu pemeriksaan.</small>
+        <div class="settings-actions"><button id="save-editorial-review" class="button button-dark" type="button">Simpan keputusan editorial</button><span id="editorial-review-message" class="form-message"></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="settings-section"><div class="section-heading"><div><div class="section-kicker">AKUN</div><h2>Privasi data</h2></div></div><p class="settings-note">Bookmark, riwayat baca, dan preferensi disimpan terpisah untuk setiap akun. Katalog filsuf dan arsip harian merupakan data bersama aplikasi.</p></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='settings.js') }}"></script>{% endblock %}

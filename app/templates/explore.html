@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-intro compact-intro"><div class="eyebrow"><span class="eyebrow-line"></span> RISET ATAS INISIATIF ANDA</div><h1>Explore <em>Philosophy.</em></h1><p class="intro-copy">Ajukan pertanyaan. Asisten akan menelusuri sumber web dan memisahkan informasi tekstual dari interpretasi.</p></section>
+<section class="explore-layout">
+  <div class="explore-input-panel"><div class="section-kicker">RUANG PERTANYAAN</div><label for="explore-question" class="explore-label">Apa yang ingin Anda telusuri?</label><textarea id="explore-question" rows="5" maxlength="1600" placeholder="Contoh: Bagaimana konsep kehendak dalam pemikiran Schopenhauer berbeda dari Stoisisme?"></textarea><div class="explore-controls"><span>8–1.600 karakter</span><button id="explore-submit" class="button" type="button">Mulai penelusuran ↗</button></div><p class="explore-disclaimer">Jawaban AI bukan pengganti pembacaan karya asli. Periksa kembali referensi yang disertakan.</p></div>
+  <div id="explore-output" class="explore-output"><div class="explore-placeholder"><div class="empty-symbol">⌕</div><h2>Riset dimulai dari pertanyaan.</h2><p>Belum ada interpretasi yang disisipkan sebelum Anda memintanya.</p></div></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='explore.js') }}"></script>{% endblock %}

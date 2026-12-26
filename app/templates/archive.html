@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-intro compact-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PERPUSTAKAAN PEMIKIRAN</div><h1>Arsip <em>Filsafat.</em></h1><p class="intro-copy">Telusuri penemuan yang telah diterbitkan. Setiap entri menyimpan tanggal, sumber, dan status verifikasinya.</p>
+{% if current_user.is_admin %}<p class="admin-archive-note">Tampilan administrator: entri yang menunggu tinjauan, memerlukan revisi, atau ditolak tetap terlihat untuk pemeriksaan dan pengelolaan. Entri tersebut tidak otomatis ditampilkan kepada pembaca biasa.</p>{% endif %}</section>
+<section class="filter-panel">
+  <label class="search-field"><span>⌕</span><input id="archive-search" type="search" placeholder="Cari filsuf, gagasan, atau topik…"></label>
+  <select id="archive-philosopher"><option value="">Semua filsuf</option></select>
+  <select id="archive-period"><option value="">Semua periode</option></select>
+  <select id="archive-tradition"><option value="">Semua tradisi</option></select>
+  <select id="archive-type"><option value="">Semua jenis</option><option value="direct_quote">Kutipan langsung</option><option value="paraphrase">Parafrasa</option></select>
+  {% if current_user.is_admin %}<select id="archive-verification-status"><option value="">Semua status verifikasi</option><option value="verified">Terverifikasi</option><option value="partially_verified">Terverifikasi sebagian</option><option value="unverified">Belum terverifikasi</option></select><select id="archive-editorial-status"><option value="">Semua status editorial</option><option value="pending_human_review">Menunggu tinjauan</option><option value="approved">Disetujui</option><option value="needs_revision">Memerlukan revisi</option><option value="rejected">Ditolak</option></select>{% endif %}
+  <input id="archive-from" type="date" aria-label="Dari tanggal"><input id="archive-to" type="date" aria-label="Sampai tanggal">
+  <button id="archive-filter" class="button" type="button">Terapkan</button>
+</section>
+<div class="results-heading"><span id="archive-count">Memuat arsip…</span><span>50 entri per halaman</span></div>
+<div id="archive-results" class="archive-grid"><div class="state-message"><span class="loading-dot"></span> Memuat arsip…</div></div>
+<div id="archive-pagination" class="archive-pagination hidden"><button id="archive-load-more" class="button button-outline" type="button">Muat lebih banyak</button></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='archive.js') }}"></script>{% endblock %}

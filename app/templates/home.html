@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-intro home-intro">
+  <div class="eyebrow"><span class="eyebrow-line"></span> PENEMUAN FILOSOFIS HARIAN</div>
+  <div class="intro-row">
+    <div><h1>Satu hari.<br><em>Satu pemikiran.</em></h1><p class="intro-copy">Sebuah ruang untuk bertemu dengan cara berpikir dari berbagai zaman dan peradaban.</p></div>
+    <div class="date-stamp"><span id="today-date">Memuat tanggal…</span><small>EDISI HARIAN</small></div>
+  </div>
+</section>
+<section class="daily-layout" aria-live="polite">
+  <div class="daily-main">
+    <div id="daily-state" class="state-message"><span class="loading-dot"></span> Menelusuri arsip harian…</div>
+    <article id="daily-entry" class="daily-entry hidden">
+      <div class="entry-topline"><span class="eyebrow" id="entry-date-label"></span><span id="verification-badge" class="verification-badge"></span></div>
+      <div class="philosopher-heading">
+        <div class="portrait-mark" aria-hidden="true">Φ</div>
+        <div><div class="eyebrow" id="philosopher-period"></div><h2 id="philosopher-name"></h2><p id="philosopher-tradition" class="muted"></p></div>
+      </div>
+      <div class="thought-section">
+        <div class="section-kicker">FILSAFAT HARI INI</div>
+        <blockquote id="daily-original" class="original-quote hidden"></blockquote>
+        <p id="daily-translation" class="thought-text"></p>
+        <div id="text-type-label" class="text-type-label"></div>
+        <p id="language-review-note" class="language-review-note"></p>
+      </div>
+      <div class="source-section">
+        <div class="section-kicker">SUMBER YANG DAPAT DITELUSURI</div>
+        <div class="source-work"><strong id="original-work"></strong><span id="passage-reference"></span></div>
+        <ul id="source-list" class="source-list"></ul>
+        <div class="provenance-panel">
+          <div class="section-kicker">EDISI DAN BAHASA</div>
+          <dl class="provenance-grid">
+            <div><dt>Bahasa karya asli</dt><dd id="original-language-value">Belum dipastikan</dd></div>
+            <div><dt>Bahasa teks sumber</dt><dd id="source-language-value">Belum dipastikan</dd></div>
+            <div><dt>Penerjemah</dt><dd id="translation-author-value">Belum dipastikan</dd></div>
+            <div><dt>Edisi yang diperiksa</dt><dd id="source-edition-value">Belum dipastikan</dd></div>
+          </dl>
+          <p id="metadata-review-note" class="provenance-note"></p>
+        </div>
+        <div class="evidence-panel">
+          <div class="section-kicker">JEJAK BUKTI VERBATIM</div>
+          <blockquote id="evidence-excerpt-value"></blockquote>
+          <a id="evidence-source-link" class="text-link" target="_blank" rel="noopener noreferrer">Buka halaman sumber bukti →</a>
+          <p id="metadata-evidence-value" class="provenance-note"></p>
+        </div>
+        <div class="review-panel">
+          <div class="section-kicker">PEMERIKSAAN MAKNA DAN EDITORIAL</div>
+          <p id="semantic-review-value" class="provenance-note"></p>
+          <p id="editorial-review-value" class="provenance-note"></p>
+        </div>
+        <p id="verification-note" class="verification-note"></p>
+      </div>
+      <div class="entry-actions">
+        <button id="bookmark-button" class="button button-outline" type="button">♡ Simpan</button>
+        <div class="day-navigation"><button id="prev-day" class="quiet-button" type="button" disabled>← Sebelumnya</button><button id="next-day" class="quiet-button" type="button" disabled>Berikutnya →</button></div>
+      </div>
+    </article>
+    <div id="no-entry" class="empty-state hidden">
+      <div class="empty-symbol">∴</div><h2>Belum ada penemuan untuk tanggal ini.</h2>
+      <p>Konten harian hanya diterbitkan setelah sumbernya diperiksa. Sistem tidak akan menggantinya dengan kutipan contoh atau atribusi yang belum pasti.</p>
+      <a href="{{ url_for('archive_page') }}" class="text-link">Kunjungi arsip yang tersedia →</a>
+    </div>
+  </div>
+  <aside class="daily-aside">
+    <div class="aside-card"><div class="aside-number">01</div><div class="section-kicker">PRINSIP EDITORIAL</div><h3>Bukan kata-kata motivasi.</h3><p>Gagasan ditampilkan tanpa tafsir otomatis. Ruang untuk setuju, meragukan, atau menolaknya tetap menjadi milik pembaca.</p></div>
+    <div class="aside-note"><span class="small-rule"></span><p>Setiap entri mencantumkan karya dan sumber agar dapat ditelusuri kembali.</p></div>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='home.js') }}"></script>{% endblock %}

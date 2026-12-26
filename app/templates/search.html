@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-intro compact-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PENELUSURAN PERPUSTAKAAN</div><h1>Pencarian <em>Global.</em></h1><p class="intro-copy">Telusuri pemikiran harian, filsuf, konsep yang telah disetujui, dan sumber yang terhubung ke arsip.</p></section>
+<section class="global-search-panel" aria-label="Pencarian global">
+  <label for="global-search-input" class="global-search-label">Kata atau frasa yang ingin ditemukan</label>
+  <div class="global-search-input-row"><input id="global-search-input" type="search" maxlength="100" autocomplete="off" placeholder="Contoh: keadilan, Seneca, kebajikan, The Prince…" aria-describedby="global-search-help"><button id="global-search-submit" class="button button-dark" type="button">Cari</button></div>
+  <p id="global-search-help" class="settings-note">Masukkan sedikitnya dua karakter. Hasil dibatasi agar pencarian tetap ringan; gunakan Arsip untuk filter tanggal dan kategori yang lebih terperinci.</p>
+  <p id="global-search-status" class="form-message" aria-live="polite">Mulai dengan memasukkan kata atau frasa.</p>
+</section>
+<section id="global-search-results" class="global-search-results" aria-live="polite"></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='search.js') }}"></script>{% endblock %}

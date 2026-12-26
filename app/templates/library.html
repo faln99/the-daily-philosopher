@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='library.css') }}">{% endblock %}
+{% block content %}
+<section class="page-intro compact-intro library-intro">
+  <div class="eyebrow"><span class="eyebrow-line"></span> PERPUSTAKAAN PENGETAHUAN FILOSOFIS</div>
+  <h1>Gagasan yang <em>saling terhubung.</em></h1>
+  <p class="intro-copy">Telusuri hubungan antar-pemikiran, bandingkan tradisi, jelajahi karya asli, dan susun koleksi pribadi. Eksplorasi ini terpisah dari publikasi filsafat harian.</p>
+  <p class="library-boundary">Fakta historis harus memiliki sumber. Interpretasi ditandai sebagai pembacaan. Lead pencarian bukan bukti terverifikasi, dan hubungan publik memerlukan persetujuan manusia.</p>
+</section>
+
+<div id="library-alert" class="library-alert" role="status" aria-live="polite" hidden></div>
+<section class="library-overview-grid" aria-label="Ringkasan perpustakaan">
+  <article class="library-stat"><span>Filsuf aktif</span><strong id="library-stat-philosophers">—</strong></article>
+  <article class="library-stat"><span>Konsep disetujui</span><strong id="library-stat-concepts">—</strong></article>
+  <article class="library-stat"><span>Hubungan terkurasi</span><strong id="library-stat-relations">—</strong></article>
+  <article class="library-stat"><span>Peristiwa linimasa</span><strong id="library-stat-timeline">—</strong></article>
+</section>
+
+<section class="library-section" id="knowledge-map">
+  <div class="library-section-heading"><div><span class="section-kicker">01 · KNOWLEDGE MAP</span><h2>Hubungan pemikiran</h2><p>Hubungan hanya ditampilkan setelah bukti sumber diperiksa dan administrator menyetujuinya.</p></div><span class="library-count" id="relation-count">Memuat…</span></div>
+  <div id="library-relations" class="library-card-grid"><div class="state-message">Memuat hubungan yang telah dikurasi…</div></div>
+</section>
+
+<section class="library-section" id="comparison">
+  <div class="library-section-heading"><div><span class="section-kicker">02 · COMPARATIVE PHILOSOPHY</span><h2>Bandingkan pemikiran</h2><p>Pilih dua sampai empat filsuf dan tentukan fokus perbandingan. Hasil disimpan secara privat.</p></div></div>
+  <div class="library-workspace-grid">
+    <form id="library-compare-form" class="library-form-panel">
+      <label>Filsuf yang dibandingkan <small>Pilih 2–4 nama (Ctrl/Command untuk pilihan tambahan).</small>
+        <select id="compare-philosophers" multiple size="7" required></select>
+      </label>
+      <label>Fokus perbandingan<textarea id="compare-question" rows="4" maxlength="1200" required placeholder="Contoh: Bagaimana masing-masing memahami hubungan antara kebajikan dan kehidupan politik?"></textarea></label>
+      <button class="button" type="submit" id="compare-submit">Mulai perbandingan ↗</button>
+      <p class="library-form-note">AI memisahkan fakta historis/tekstual dari interpretasi. Nomor sumber ditautkan pada klaim, tetapi sumber tetap perlu diperiksa oleh pembaca.</p>
+    </form>
+    <div id="comparison-result" class="library-result-panel" aria-live="polite"><div class="library-empty"><span>⇄</span><h3>Perbandingan dimulai dari pertanyaan.</h3><p>Belum ada analisis yang dibuat dalam sesi ini.</p></div></div>
+  </div>
+  <div class="library-subsection"><div class="library-subheading"><h3>Riwayat perbandingan Anda</h3><span class="library-count">Privat</span></div><div id="comparison-history" class="library-history-list"><p class="muted-copy">Memuat riwayat…</p></div></div>
+</section>
+
+<section class="library-section" id="timeline">
+  <div class="library-section-heading"><div><span class="section-kicker">03 · HISTORICAL INTELLECTUAL TIMELINE</span><h2>Linimasa intelektual</h2><p>Peristiwa historis dan perkembangan gagasan yang telah memiliki bukti tekstual dan disetujui administrator.</p></div><span class="library-count" id="timeline-count">Memuat…</span></div>
+  <div id="library-timeline" class="library-timeline"><div class="state-message">Memuat linimasa…</div></div>
+</section>
+
+<section class="library-section" id="original-text">
+  <div class="library-section-heading"><div><span class="section-kicker">04 · ORIGINAL TEXT EXPLORATION</span><h2>Jelajahi karya asli</h2><p>Minta panduan untuk membaca karya tertentu, termasuk konteks, istilah, ketersediaan teks, dan persoalan terjemahan.</p></div></div>
+  <div class="library-workspace-grid">
+    <form id="original-text-form" class="library-form-panel">
+      <label>Nama filsuf<input id="original-philosopher" maxlength="180" placeholder="Contoh: Ibn Sina"></label>
+      <label>Judul karya<input id="original-work-title" maxlength="300" required placeholder="Contoh: The Book of Healing"></label>
+      <label>Bahasa asli yang ingin ditelusuri<input id="original-language" maxlength="120" placeholder="Contoh: Arab (bila diketahui)"></label>
+      <label>Hal yang ingin diketahui<textarea id="original-question" rows="3" maxlength="1200" placeholder="Contoh: Apakah tersedia teks asli atau edisi kritis digital?"></textarea></label>
+      <button class="button" type="submit" id="original-submit">Telusuri karya ↗</button>
+      <p class="library-form-note">Hasil pencarian disimpan sebagai lead riset. AI tidak boleh mengarang teks asli, penerjemah, edisi, atau nomor bagian.</p>
+    </form>
+    <div id="original-text-result" class="library-result-panel" aria-live="polite"><div class="library-empty"><span>⌕</span><h3>Mulai dari sebuah karya.</h3><p>Eksplorasi hanya berjalan atas inisiatif Anda.</p></div></div>
+  </div>
+  <div class="library-subsection"><div class="library-subheading"><h3>Riwayat eksplorasi</h3><span class="library-count">Privat</span></div><div id="original-text-history" class="library-history-list"><p class="muted-copy">Memuat riwayat…</p></div></div>
+</section>
+
+<section class="library-section" id="collections">
+  <div class="library-section-heading"><div><span class="section-kicker">05 · PERSONAL KNOWLEDGE COLLECTIONS</span><h2>Koleksi pribadi</h2><p>Kelompokkan entri, filsuf, konsep, perbandingan, dan eksplorasi karya dalam daftar bacaan Anda sendiri.</p></div></div>
+  <form id="collection-create-form" class="collection-create-form">
+    <label>Nama koleksi<input id="collection-title" maxlength="160" required placeholder="Contoh: Kebebasan dan tanggung jawab"></label>
+    <label>Deskripsi<input id="collection-description" maxlength="1200" placeholder="Tujuan atau cakupan koleksi (opsional)"></label>
+    <button class="button button-small" type="submit">Buat koleksi</button>
+  </form>
+  <div id="collections-list" class="collections-grid"><div class="state-message">Memuat koleksi…</div></div>
+</section>
+
+<section class="library-section library-admin-section" id="library-admin" hidden>
+  <div class="library-section-heading"><div><span class="section-kicker">ADMINISTRATOR · HUMAN CURATION</span><h2>Kurasi hubungan dan linimasa</h2><p>Usulan hanya dapat dipublikasikan setelah excerpt cocok dengan halaman sumber yang dibaca langsung dan keputusan administrator disimpan.</p></div><span class="admin-tag">ADMIN</span></div>
+  <div class="library-admin-grid">
+    <form id="relationship-create-form" class="library-form-panel">
+      <h3>Usulkan hubungan pemikiran</h3>
+      <div class="form-two"><label>Entitas kiri<select id="relation-left-type"><option value="philosopher">Filsuf</option><option value="concept">Konsep</option></select></label><label>Nama kiri<select id="relation-left-id"></select></label></div>
+      <div class="form-two"><label>Entitas kanan<select id="relation-right-type"><option value="philosopher">Filsuf</option><option value="concept">Konsep</option></select></label><label>Nama kanan<select id="relation-right-id"></select></label></div>
+      <label>Jenis hubungan<select id="relation-type"><option value="influence">Pengaruh terdokumentasi</option><option value="disagreement">Pertentangan atau kritik</option><option value="parallel">Kemiripan tanpa klaim pengaruh</option><option value="development">Pengembangan atau tanggapan</option><option value="critique">Kritik atau sanggahan</option><option value="shared_context">Konteks historis bersama</option></select></label>
+      <label>Judul<input id="relation-title" maxlength="240" required></label>
+      <label>Deskripsi<textarea id="relation-description" rows="3" maxlength="4000"></textarea></label>
+      <label>Excerpt bukti verbatim<textarea id="relation-excerpt" rows="4" required placeholder="Salin bagian teks tepat dari sumber."></textarea></label>
+      <label>URL sumber<input id="relation-source-url" type="url" required></label>
+      <label>Judul sumber<input id="relation-source-title" maxlength="500"></label>
+      <button class="button" type="submit">Simpan sebagai usulan</button>
+    </form>
+    <form id="timeline-create-form" class="library-form-panel">
+      <h3>Usulkan peristiwa linimasa</h3>
+      <label>Filsuf<select id="timeline-philosopher"><option value="">— Tidak terkait langsung —</option></select></label>
+      <label>Konsep<select id="timeline-concept"><option value="">— Tidak terkait langsung —</option></select></label>
+      <p class="library-form-note">Pilih minimal satu filsuf atau konsep.</p>
+      <div class="form-two"><label>Tahun awal<input id="timeline-year-start" type="number" min="-4000" max="2100" placeholder="Contoh: -384"></label><label>Tahun akhir<input id="timeline-year-end" type="number" min="-4000" max="2100" placeholder="Opsional"></label></div>
+      <div class="form-two"><label>Presisi tanggal<select id="timeline-precision"><option value="exact">Tepat</option><option value="year">Tahun</option><option value="decade">Dekade</option><option value="century">Abad</option><option value="approximate" selected>Perkiraan</option><option value="range">Rentang</option><option value="unknown">Tidak diketahui</option></select></label><label>Jenis peristiwa<select id="timeline-event-type"><option value="life">Kehidupan</option><option value="work">Karya</option><option value="publication">Publikasi</option><option value="intellectual_context">Konteks intelektual</option><option value="historical_context">Konteks historis</option></select></label></div>
+      <label>Label tanggal<input id="timeline-date-label" maxlength="120" placeholder="Contoh: sekitar 384–322 SM"></label>
+      <label>Judul peristiwa<input id="timeline-title" maxlength="240" required></label>
+      <label>Deskripsi<textarea id="timeline-description" rows="3" maxlength="5000"></textarea></label>
+      <label>Excerpt bukti verbatim<textarea id="timeline-excerpt" rows="4" required></textarea></label>
+      <label>URL sumber<input id="timeline-source-url" type="url" required></label>
+      <label>Judul sumber<input id="timeline-source-title" maxlength="500"></label>
+      <button class="button" type="submit">Simpan sebagai usulan</button>
+    </form>
+  </div>
+  <div class="library-subsection"><div class="library-subheading"><h3>Hubungan menunggu tinjauan</h3></div><div id="pending-relationships" class="library-history-list"></div></div>
+  <div class="library-subsection"><div class="library-subheading"><h3>Linimasa menunggu tinjauan</h3></div><div id="pending-timeline" class="library-history-list"></div></div>
+  <p class="library-form-note">Keputusan Approved akan mengambil ulang URL dan memeriksa excerpt secara verbatim. Hasil AI atau cuplikan mesin pencari tidak cukup untuk menyetujui hubungan maupun peristiwa.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='library.js') }}"></script>{% endblock %}

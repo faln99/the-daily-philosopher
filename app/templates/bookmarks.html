@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-intro compact-intro"><div class="eyebrow"><span class="eyebrow-line"></span> KOLEKSI PRIBADI</div><h1>Pemikiran <em>Tersimpan.</em></h1><p class="intro-copy">Daftar penemuan yang Anda tandai untuk dikunjungi kembali. Koleksi ini hanya terlihat pada akun Anda.</p></section>
+<div class="results-heading"><span id="bookmark-count">Memuat koleksi…</span></div>
+<div id="bookmark-results" class="archive-grid"><div class="state-message"><span class="loading-dot"></span> Memuat koleksi…</div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='bookmarks.js') }}"></script>{% endblock %}

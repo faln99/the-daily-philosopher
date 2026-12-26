@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-intro compact-intro"><div class="eyebrow"><span class="eyebrow-line"></span> PETA TRADISI INTELEKTUAL</div><h1>Para <em>Filsuf.</em></h1><p class="intro-copy">Direktori nama, karya, periode, dan tradisi. Kategori yang belum diaktifkan administrator tidak masuk dalam rotasi penemuan harian.</p></section>
+<label class="search-field directory-search"><span>⌕</span><input id="philosopher-search" type="search" placeholder="Cari nama, tradisi, atau gagasan…"></label>
+<div id="philosopher-groups" class="philosopher-groups"><div class="state-message"><span class="loading-dot"></span> Memuat direktori…</div></div>
+<div id="philosopher-detail" class="detail-panel hidden" aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='philosophers.js') }}"></script>{% endblock %}
